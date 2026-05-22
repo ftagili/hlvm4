@@ -1,0 +1,31 @@
+program lua_bridge_demo
+
+function square
+params x:int64
+locals tmp:int64
+block entry
+mul tmp x x
+ret tmp
+endfunction
+
+function triple_plus_one
+params x:int64
+locals three:int64 one:int64 t:int64 out:int64
+block entry
+const three 3
+const one 1
+mul t x three
+add out t one
+ret out
+endfunction
+
+function main
+locals n:int64 sq:int64 tpo:int64
+block entry
+const n {{N}}
+call1 sq square n
+call1 tpo triple_plus_one n
+print sq
+print tpo
+ret tpo
+endfunction

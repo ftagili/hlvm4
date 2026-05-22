@@ -1,0 +1,53 @@
+extern("native") int putchar(int c);
+extern("native") int readint();
+
+int triple_plus_one(int x) {
+    int triple = 0;
+    triple = x * 3;
+    return triple + 1;
+}
+
+int print_int(int x) {
+    int q = 0;
+    int r = 0;
+
+    if (x < 0) {
+        putchar('-');
+        x = 0 - x;
+    }
+
+    if (x >= 10) {
+        q = x / 10;
+        print_int(q);
+    }
+
+    r = x % 10;
+    putchar('0' + r);
+    return 0;
+}
+
+int main() {
+    int op = 0;
+    int value = 0;
+    int result = 0;
+
+    op = readint();
+    value = readint();
+
+    if (op == 1) {
+        result = triple_plus_one(value);
+        print_int(result);
+        putchar(10);
+        return result;
+    }
+
+    if (op == 2) {
+        result = print_int(value);
+        putchar(10);
+        print_int(result);
+        putchar(10);
+        return result;
+    }
+
+    return result;
+}
